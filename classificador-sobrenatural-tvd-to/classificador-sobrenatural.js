@@ -1,65 +1,109 @@
-// Este projeto foi inspirado nas séries The Vampire Diaries e The Originals, adaptando o desafio do herói para esse universo.
-// Crio uma nova lista (vetor) com personagens das séries, incluindo Freya, Vincent, os Originais, lobos, híbridos e Marcel no topo.
+// ============================================================================
+// Classificador Sobrenatural (TVD & The Originals)
+// Desafio de lógica de programação em JavaScript (inspirado nos desafios da DIO)
+// Nota de organização: Este código utiliza indentação (recuo com espaços) para
+// deixar visualmente claro o que está dentro de cada bloco (for, if, else if e else).
+// ============================================================================
+
+// Lista (array) de personagens com nome, espécie, poder principal e XP
 const personagens = [
-  { nome: "Mason Lockwood", especie: "Lobisomem", poder: "Força lupina e instinto selvagem na lua cheia", xp: 900 },
-  { nome: "Tyler Lockwood", especie: "Híbrido (Lobisomem/Vampiro)", poder: "Força de híbrido e transformação controlada", xp: 1500 },
-  { nome: "Hayley Marshall", especie: "Híbrida (Lobisomem/Vampira)", poder: "Força de híbrida alfa e agilidade sobrenatural", xp: 3900 },
-  { nome: "Finn Mikaelson", especie: "Vampiro Original", poder: "Imortalidade original e força primordial", xp: 5600 },
-  { nome: "Rebekah Mikaelson", especie: "Vampira Original", poder: "Imortalidade original, força e compulsão vampírica", xp: 6500 },
-  { nome: "Kol Mikaelson", especie: "Vampiro Original", poder: "Imortalidade original e domínio de feitiços antigos", xp: 7400 },
-  { nome: "Vincent Griffith", especie: "Bruxo", poder: "Magia ancestral de Nova Orleans, rituais e feitiços de contenção", xp: 8400 },
-  { nome: "Elijah Mikaelson", especie: "Vampiro Original", poder: "Imortalidade original, força brutal e combate letal", xp: 9100 },
-  { nome: "Freya Mikaelson", especie: "Bruxa Original", poder: "Magia ancestral milenar, feitiços de ligação e canalização", xp: 9600 },
-  { nome: "Dahlia", especie: "Bruxa", poder: "Magia negra ancestral vinculada e enorme poder arcano", xp: 9900 },
-  { nome: "Niklaus Mikaelson", especie: "Híbrido Original", poder: "Imortalidade original, força de híbrido e maldição quebrada", xp: 11500 },
-  { nome: "Marcel Gerard", especie: "Vampiro Original Aprimorado", poder: "Veneno mortal para Originais, força extrema e imortalidade aprimorada", xp: 14000 }
+  {
+    nome: "Marcel Gerard",
+    especie: "Vampiro Original Aprimorado",
+    poder: "Força e velocidade aprimoradas, mordida fatal para Originais",
+    xp: 12500
+  },
+  {
+    nome: "Freya Mikaelson",
+    especie: "Bruxa Original",
+    poder: "Magia ancestral e canalização de poder",
+    xp: 11800
+  },
+  {
+    nome: "Vincent Griffith",
+    especie: "Bruxo",
+    poder: "Alta magia, feitiços de contenção e rituais",
+    xp: 11200
+  },
+  {
+    nome: "Niklaus Mikaelson",
+    especie: "Híbrido Original",
+    poder: "Força híbrida, lobisomem e vampiro Original",
+    xp: 10900
+  },
+  {
+    nome: "Elijah Mikaelson",
+    especie: "Vampiro Original",
+    poder: "Força Original, combate corpo a corpo e imortalidade",
+    xp: 9400
+  },
+  {
+    nome: "Rebekah Mikaelson",
+    especie: "Vampira Original",
+    poder: "Força Original e resistência sobrenatural",
+    xp: 8500
+  },
+  {
+    nome: "Hayley Marshall",
+    especie: "Híbrida",
+    poder: "Agilidade de lobo e força híbrida",
+    xp: 6800
+  },
+  {
+    nome: "Jackson Kenner",
+    especie: "Lobisomem",
+    poder: "Força de alcateia e transformação lunar",
+    xp: 3900
+  },
+  {
+    nome: "Tyler Lockwood",
+    especie: "Híbrido",
+    poder: "Força híbrida e instinto de lobo",
+    xp: 1850
+  },
+  {
+    nome: "Matt Donovan",
+    especie: "Humano",
+    poder: "Resistência humana e estratégia",
+    xp: 850
+  }
 ];
 
-// Uso um laço de repetição "for" para percorrer todos os personagens da lista sem repetir código manualmente.
+// Laço de repetição 'for': percorre todos os personagens da lista automaticamente
 for (let i = 0; i < personagens.length; i++) {
-  // Guardo o nome do personagem atual na variável "nome".
-  let nome = personagens[i].nome;
-
-  // Guardo o que o personagem é (lobo, híbrido, Original, bruxo/bruxa, Original aprimorado) na variável "especie".
-  let especie = personagens[i].especie;
-
-  // Guardo o poder principal do personagem na variável "poder".
-  let poder = personagens[i].poder;
-
-  // Guardo a quantidade de XP do personagem na variável "xp".
-  let xp = personagens[i].xp;
-
-  // Crio a variável "nivel" vazia para receber o resultado da estrutura de decisão.
+  // Variáveis locais obtidas do personagem atual (indentadas dentro do 'for')
+  const nome = personagens[i].nome;
+  const especie = personagens[i].especie;
+  const poder = personagens[i].poder;
+  const xp = personagens[i].xp;
   let nivel = "";
 
-  // Verifico se o XP é menor que 1000 usando o operador menor que (<).
+  // Estruturas de decisão com operadores de comparação e lógicos (<, >=, <=, &&)
+  // (indentadas dentro do 'for', com suas instruções internas mais recuadas)
   if (xp < 1000) {
-    // Atribuo o nível "Ferro" quando o XP fica abaixo de 1000.
     nivel = "Ferro";
   } else if (xp >= 1001 && xp <= 2000) {
-    // Uso o operador "E" (&&) para verificar se o XP está entre 1001 e 2000.
     nivel = "Bronze";
   } else if (xp >= 2001 && xp <= 5000) {
-    // Verifico se o XP está entre 2001 e 5000.
     nivel = "Prata";
   } else if (xp >= 5001 && xp <= 7000) {
-    // Verifico se o XP está entre 5001 e 7000 para o nível Ouro.
     nivel = "Ouro";
   } else if (xp >= 7001 && xp <= 8000) {
-    // Verifico se o XP está entre 7001 e 8000 para o nível Platina.
     nivel = "Platina";
   } else if (xp >= 8001 && xp <= 9000) {
-    // Verifico se o XP está entre 8001 e 9000 para o nível Ascendente.
     nivel = "Ascendente";
   } else if (xp >= 9001 && xp <= 10000) {
-    // Verifico se o XP está entre 9001 e 10000 para o nível Imortal.
     nivel = "Imortal";
   } else {
-    // Se o XP for maior que 10000 (como Klaus e Marcel), o personagem alcança o nível Radiante.
     nivel = "Radiante";
   }
 
-  // Mostro no console a mensagem final com o nome do personagem, sua classificação, poder e nível.
-  console.log(`O Herói de nome **${nome}** (${especie} | Poder: ${poder} | XP: ${xp}) está no nível de **${nivel}**`);
+  // Exibe o resultado final de cada personagem no console
+  console.log(
+    `Personagem: ${nome} | Espécie: ${especie} | Poder: ${poder} | XP: ${xp} | Nível: ${nivel}`
+  );
 }
 
+Solução do desafio Classificador de Nível de Herói em JavaScript inspirada em The Vampire Diaries e The Originals, 
+//aplicando variáveis, operadores lógicos, laço for, estruturas de decisão if/else 
+//e indentação para classificar o nível dos personagens pelo XP.  
